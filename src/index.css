@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@100;200;300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-prestige-gold: #C5A059;
+  --color-prestige-champagne: #E8D5B5;
+  --color-prestige-obsidian: #0A1E32;
+  --color-prestige-slate: #0D253F;
+  --color-prestige-cyan: #48CAE4;
+  --color-prestige-copper: #C2927E;
+  --color-prestige-accent: #E5E5E5;
+}
+
+@layer base {
+  body {
+    @apply bg-prestige-obsidian text-slate-400 font-sans selection:bg-prestige-gold/30 selection:text-prestige-gold overflow-x-hidden;
+  }
+
+  h1, h2, h3 {
+    @apply font-serif font-light text-white tracking-tight;
+  }
+}
+
+.prestige-panel {
+  @apply bg-prestige-slate/40 backdrop-blur-xl border border-white/5 rounded-none relative overflow-hidden;
+}
+
+.prestige-panel::after {
+  content: "";
+  @apply absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-prestige-gold/20 to-transparent;
+}
+
+.gold-gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-b from-prestige-champagne via-prestige-gold to-prestige-gold/50;
+}
+
+.micro-label {
+  @apply font-mono text-[9px] uppercase tracking-[0.2em] text-prestige-gold/60;
+}
+
+.thin-line {
+  @apply h-[1px] bg-white/10 w-full;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Cinematic Grain Overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Cyber Scanline Effect */
+.scanline-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9998;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(197, 160, 89, 0.02) 50%
+  );
+  background-size: 100% 4px;
+  opacity: 0.5;
+}
